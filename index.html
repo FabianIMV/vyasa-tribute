@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyasa · un tributo</title>
+<meta name="description" content="Una página para darle las gracias a Vyasa: la isla en la niebla, los cuatro Vedas, el dictado a Ganesha y los dieciocho libros del Mahabharata.">
+<meta name="theme-color" content="#5b3560">
+<meta property="og:title" content="Vyasa · un tributo">
+<meta property="og:description" content="Una página para darle las gracias a quien dictó el Mahabharata.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fabianimv.github.io/vyasa-tribute/">
+<meta property="og:image" content="https://fabianimv.github.io/vyasa-tribute/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/icono.svg">
+<link rel="preload" href="fuentes/gotu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#isla">Saltar al contenido</a>
+
+<main>
+  <header class="escena llegada" id="llegada">
+    <div class="pintura">
+      <picture>
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/crepusculo-v.webp" width="1000" height="1900">
+        <img src="img/crepusculo.webp" width="2200" height="1300" fetchpriority="high" alt="Acuarela: al anochecer, un sabio de piel oscura y pelo leonado está sentado en una isla del río. La luna llena sale detrás de él.">
+      </picture>
+      <canvas id="cieloLlegada" aria-hidden="true"></canvas>
+    </div>
+    <div class="vapor" aria-hidden="true"></div>
+    <div class="texto">
+      <p class="deva" lang="sa">व्यास</p>
+      <h1>Vyasa</h1>
+      <p class="entrada">Ordenó los Vedas, dictó el Mahabharata y vivió dentro de él. Esta página es para darle las gracias.</p>
+      <button type="button" class="boton" id="entrar">Escuchar el río</button>
+    </div>
+  </header>
+
+  <section class="escena isla" id="isla" aria-labelledby="t-isla">
+    <div class="texto">
+      <h2 id="t-isla">Nacido en una isla, dentro de la niebla</h2>
+      <p>Satyavati llevaba gente en su barca de una orilla a otra del Yamuna. Un día subió el sabio Parashara, que levantó una niebla sobre el río para que nadie los viera.</p>
+      <p>El hijo de los dos nació ese mismo día en una isla.</p>
+    </div>
+    <div class="cuadro" id="cuadroIsla">
+      <div class="pintura">
+        <img src="img/niebla.webp" width="1800" height="1350" loading="lazy" alt="Acuarela: una mujer de velo rojo rema de pie en su barca. En la isla de enfrente, bajo un árbol, un niño ya camina con su bastón.">
+        <canvas id="niebla" aria-hidden="true"></canvas>
+      </div>
+      <div class="mando">
+        <p class="sentido" id="nieblaEstado" aria-live="polite">Pasa la mano por la niebla</p>
+        <button type="button" class="boton" id="levantar">Levantar la niebla</button>
+      </div>
+    </div>
+    <div class="texto cierre">
+      <p>El niño creció de inmediato y se fue a vivir como asceta. «Piensa en mí», le dijo a su madre, «y vendré».</p>
+      <p>Por eso su nombre completo es <i>Kṛṣṇa Dvaipāyana</i>: el oscuro, el que nació en una isla.</p>
+    </div>
+  </section>
+
+  <section class="escena separar" id="vedas" aria-labelledby="t-vedas">
+    <div class="texto">
+      <h2 id="t-vedas">El que separa</h2>
+      <p>El Veda era uno solo, inmenso, y nadie podía ya con todo él. Lo dividió en cuatro y le confió cada parte a un discípulo, para que siguiera viva de memoria en memoria.</p>
+      <p>De ahí viene <i>Vyāsa</i>: el que separa, el que ordena.</p>
+    </div>
+    <div class="cuadro" id="cuadroVedas">
+      <div class="pintura">
+        <img src="img/vedas.webp" width="1800" height="1350" loading="lazy" alt="Acuarela: un río ancho baja de los Himalayas lleno de sílabas en sánscrito.">
+        <img src="img/vedas-cuatro.webp" width="1800" height="1350" loading="lazy" id="cuatro" alt="">
+        <canvas id="silabas" aria-hidden="true"></canvas>
+      </div>
+      <div class="mando">
+        <button type="button" class="boton" id="separarlos" aria-pressed="false">Separar el río</button>
+      </div>
+    </div>
+    <ul class="cauces" id="cauces">
+      <li><h3>Rig</h3><p>Los himnos. Se los dio a Paila.</p><p class="primeras" lang="sa">agním īḷe puróhitaṃ</p><p class="glosa">«Alabo a Agni, el sacerdote»</p><button type="button" class="boton claro">Oír el Rig</button></li>
+      <li><h3>Yajur</h3><p>Las fórmulas del ritual. A Vaishampayana.</p><p class="primeras" lang="sa">iṣe tvorje tvā</p><p class="glosa">«A ti por el alimento, a ti por la fuerza»</p><button type="button" class="boton claro">Oír el Yajur</button></li>
+      <li><h3>Sama</h3><p>Los himnos hechos canto. A Jaimini.</p><p class="primeras" lang="sa">agna ā yāhi vītaye</p><p class="glosa">«Ven, Agni, al banquete»</p><button type="button" class="boton claro">Oír el Sama</button></li>
+      <li><h3>Atharva</h3><p>Palabras para curar y proteger. A Sumantu.</p><p class="primeras" lang="sa">ye triṣaptāḥ pariyanti</p><p class="glosa">«Los tres veces siete que todo lo recorren»</p><button type="button" class="boton claro">Oír el Atharva</button></li>
+    </ul>
+  </section>
+
+  <section class="escena pacto" id="pacto" aria-labelledby="t-pacto">
+    <div class="texto">
+      <h2 id="t-pacto">El pacto con Ganesha</h2>
+      <p>Tenía en la cabeza un poema de cien mil versos y le faltaba quien lo escribiera. Ganesha aceptó con una condición: que no dejara de dictar.</p>
+      <p>Vyasa puso otra: que no escribiera nada sin entenderlo. Y cada tanto soltaba un verso con nudos. Mientras Ganesha lo pensaba, él tomaba aire.</p>
+    </div>
+    <div class="cuadro" id="cuadroPacto">
+      <div class="pintura">
+        <img src="img/cueva.webp" width="1800" height="1350" loading="lazy" alt="Acuarela: en una cueva frente a los Himalayas, Vyasa dicta con la mano en alto y Ganesha escribe con su colmillo.">
+        <canvas id="dictado" aria-hidden="true"></canvas>
+      </div>
+      <div class="mando">
+        <p class="sentido" id="dictadoEstado" aria-live="polite">Que no se te acabe el aire antes del libro dieciocho</p>
+        <div class="aliento" id="aliento" role="meter" aria-label="Aliento de Vyasa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+        <button type="button" class="boton" id="dictar">Empezar a dictar</button>
+      </div>
+    </div>
+    <div class="texto cierre">
+      <p>Dicen que esos versos difíciles son ocho mil ochocientos. «Los entiendo yo, los entiende Shuka», decía Vyasa. «Sanjaya, quizás sí, quizás no».</p>
+      <p class="nota">La historia de Ganesha se agregó después: los manuscritos más antiguos del Mahabharata no la traen.</p>
+    </div>
+  </section>
+
+  <section class="libros" id="libros" aria-labelledby="t-libros">
+    <div class="texto">
+      <h2 id="t-libros">Dieciocho libros sobre su propia familia</h2>
+      <p>Los dos bandos de la guerra eran nietos suyos. Lo contó todo, también lo que avergonzaba a los vencedores.</p>
+      <p>El poema dice de sí mismo: «Lo que está aquí puede estar en otra parte. Lo que no está aquí no está en ninguna».</p>
+    </div>
+    <ol class="hojas">
+      <li class="pintada"><img src="img/parva-1.webp" width="900" height="420" loading="lazy" alt=""><div><h3>El origen</h3><p class="parva">Ādiparvan</p><p>Dos ramas de una familia crecen juntas: los cinco Pándavas y los cien Káuravas.</p></div></li>
+      <li class="pintada"><img src="img/parva-2.webp" width="900" height="420" loading="lazy" alt=""><div><h3>El salón</h3><p class="parva">Sabhāparvan</p><p>Yudhishthira se juega a los dados el reino, a sus hermanos y a Draupadi. Intentan desnudarla ante todos, pero su tela no se termina nunca.</p></div></li>
+      <li><div><h3>El bosque</h3><p class="parva">Vanaparvan</p></div><p>Doce años de destierro. Los sabios los acompañan con historias; una de ellas es la de Rama.</p></li>
+      <li><div><h3>En casa de Virata</h3><p class="parva">Virāṭaparvan</p></div><p>Un año más, escondidos. Arjuna, el gran arquero, da clases de danza.</p></li>
+      <li><div><h3>Los preparativos</h3><p class="parva">Udyogaparvan</p></div><p>Krishna va a pedir la paz. Duryodhana no cede ni la tierra que cabe en la punta de una aguja.</p></li>
+      <li class="pintada"><img src="img/parva-6.webp" width="900" height="420" loading="lazy" alt=""><div><h3>Bhishma</h3><p class="parva">Bhīṣmaparvan</p><p>Arjuna ve a los suyos en el otro ejército y suelta el arco. Lo que Krishna le responde es la Bhagavad Gita.</p></div></li>
+      <li><div><h3>Drona</h3><p class="parva">Droṇaparvan</p></div><p>Abhimanyu, de dieciséis años, entra en la formación enemiga. Le habían enseñado a entrar, pero no a salir.</p></li>
+      <li><div><h3>Karna</h3><p class="parva">Karṇaparvan</p></div><p>Arjuna mata a Karna. Nadie le ha dicho todavía que era su hermano.</p></li>
+      <li><div><h3>Shalya</h3><p class="parva">Śalyaparvan</p></div><p>Al día dieciocho cae Duryodhana y se termina la guerra.</p></li>
+      <li><div><h3>Mientras dormían</h3><p class="parva">Sauptikaparvan</p></div><p>Ashvatthaman entra de noche en el campamento vencedor y mata a los que duermen.</p></li>
+      <li><div><h3>Las mujeres</h3><p class="parva">Strīparvan</p></div><p>Madres y viudas recorren el campo de batalla buscando a los suyos.</p></li>
+      <li class="pintada"><img src="img/parva-12.webp" width="900" height="420" loading="lazy" alt=""><div><h3>La paz</h3><p class="parva">Śāntiparvan</p><p>Yudhishthira ganó y no quiere reinar. Bhishma, tendido sobre flechas, le enseña cómo se gobierna.</p></div></li>
+      <li><div><h3>Las enseñanzas</h3><p class="parva">Anuśāsanaparvan</p></div><p>Bhishma termina de hablar. Podía elegir el día de su muerte, y lo elige.</p></li>
+      <li><div><h3>El caballo</h3><p class="parva">Aśvamedhikaparvan</p></div><p>Sueltan un caballo y Arjuna lo sigue. Las tierras que pisa reconocen al nuevo rey.</p></li>
+      <li><div><h3>La ermita</h3><p class="parva">Āśramavāsikaparvan</p></div><p>Los viejos se retiran al bosque. Vyasa va a verlos y les pregunta qué desean.</p></li>
+      <li class="pintada"><img src="img/parva-16.webp" width="900" height="420" loading="lazy" alt=""><div><h3>Las mazas</h3><p class="parva">Mausalaparvan</p><p>El pueblo de Krishna se destruye a sí mismo. Después, el mar cubre Dvaraka.</p></div></li>
+      <li class="pintada"><img src="img/parva-17.webp" width="900" height="420" loading="lazy" alt=""><div><h3>La última marcha</h3><p class="parva">Mahāprasthānikaparvan</p><p>Suben hacia el Himalaya y van cayendo uno a uno. Yudhishthira llega solo con un perro, y no acepta el cielo si tiene que abandonarlo.</p></div></li>
+      <li><div><h3>La subida al cielo</h3><p class="parva">Svargārohaṇaparvan</p></div><p>Arriba encuentra a su enemigo en un trono y a sus hermanos en el infierno. Elige quedarse con sus hermanos. Era la última prueba.</p></li>
+    </ol>
+  </section>
+
+  <section class="escena regreso" id="regreso" aria-labelledby="t-regreso">
+    <div class="pintura">
+      <img src="img/ganges.webp" width="2000" height="1250" loading="lazy" alt="Acuarela nocturna: Vyasa alza la mano a la orilla del Ganges. Varias mujeres de blanco miran el agua y esperan.">
+      <div class="alba" aria-hidden="true"></div>
+      <canvas id="vuelven" aria-hidden="true"></canvas>
+    </div>
+    <div class="texto">
+      <h2 id="t-regreso">La noche en que volvieron</h2>
+      <p>Años después de la guerra, los que quedaban seguían de duelo. Vyasa los llevó al Ganges, entró en el agua y llamó a los muertos.</p>
+      <p>Salieron del río todos, los de un bando y los del otro, ya sin rencor. Pasaron la noche con sus madres, sus esposas y sus hermanos.</p>
+      <button type="button" class="boton" id="llamar">Llamarlos</button>
+      <p class="nota" id="regresoEstado" aria-live="polite">También puedes tocar el agua y pensar en alguien a quien extrañas.</p>
+    </div>
+  </section>
+
+  <section class="escena grito" id="grito" aria-labelledby="t-grito">
+    <div class="pintura">
+      <img src="img/campo.webp" width="2000" height="1300" loading="lazy" alt="Acuarela en naranja y tierra: en un campo de batalla vacío, entre flechas y ruedas de carro, Vyasa grita con los brazos en alto.">
+      <canvas id="ecos" aria-hidden="true"></canvas>
+    </div>
+    <div class="texto">
+      <h2 id="t-grito">«Nadie me escucha»</h2>
+      <p>Al final del poema, Vyasa deja de contar y habla él. Después de cien mil versos, le quedaba esto por decir.</p>
+      <div class="verso" id="verso" lang="sa"></div>
+      <p class="traduccion">«Con los brazos en alto grito, y nadie me escucha: del dharma nacen la riqueza y el placer. ¿Por qué no lo siguen?»</p>
+      <button type="button" class="boton" id="oir">Escucharlo</button>
+      <p class="nota" id="gritoEstado" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="escena gracias" id="gracias" aria-labelledby="t-gracias">
+    <div class="pintura">
+      <img src="img/gracias.webp" width="2000" height="1300" loading="lazy" alt="Acuarela: el río al alba, con la luna baja. En la orilla queda un manuscrito de dieciocho hojas de palma, atado con hilo rojo.">
+      <canvas id="barcas" aria-hidden="true"></canvas>
+    </div>
+    <div class="texto">
+      <h2 id="t-gracias">Gracias, Vyasa</h2>
+      <p>Por partir lo inmenso en partes que caben en una persona.</p>
+      <p>Por contar la guerra de tus nietos sin esconder nada.</p>
+      <p>Por poner la Gita en medio de una batalla.</p>
+      <p>Por dejar que un perro llegara hasta la puerta del cielo.</p>
+      <p>Por gritar aunque nadie escuchara.</p>
+      <form id="carta">
+        <label for="mensaje">Escribe tu agradecimiento. Cada palabra cruzará el río en una barca.</label>
+        <textarea id="mensaje" rows="2" maxlength="160">Gracias por contarlo todo</textarea>
+        <button type="submit" class="boton">Soltar las barcas</button>
+        <p class="nota" id="cartaEstado" aria-live="polite">No se guarda ni se envía a ninguna parte.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Su día es Guru Purnima, la luna llena de Ashadha, entre junio y julio. Ese día se le agradece también a cada maestro.</p>
+  <p>Otros tributos: <a href="https://fabianimv.github.io/ganesha-tribute/">Ganesha</a> y <a href="https://fabianimv.github.io/valmiki-tribute/">Valmiki</a>.</p>
+  <p>Su nacimiento y su nombre vienen del Mahabharata, <i>Ādiparvan</i> 57; la noche del Ganges, del <i>Āśramavāsikaparvan</i>; el grito, del <i>Svargārohaṇaparvan</i> 5. El reparto de los Vedas, del <i>Viṣṇu Purāṇa</i> 3.4.</p>
+  <p>Acuarelas y música hechas con código.</p>
+</footer>
+
+<button type="button" class="musica" id="musica" aria-pressed="false">Música</button>
+
+<script src="js/pintura.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/niebla.js"></script>
+<script src="js/vedas.js"></script>
+<script src="js/dictado.js"></script>
+<script src="js/regreso.js"></script>
+<script src="js/barcas.js"></script>
+<script src="js/principal.js"></script>
+</body>
+</html>
